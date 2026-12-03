@@ -1,0 +1,55 @@
+:| SYNTAX TEST "source.gbln" "comments and escapes"
+:| full-line comment
+:| <- comment
+id<u32>(123)  :| inline comment
+:|            ^ comment
+:|             ^ comment
+:|              ^ comment
+:|                            ^ comment
+url<s64>(http://x:|y)
+:|       ^ string
+:|                 ^ string
+:|       ^ !comment
+:|                 ^ !comment
+path<s128>(C:\\Users\\Alice)
+:|           ^ string.escape
+:|            ^ string.escape
+:|                  ^ string.escape
+:|                   ^ string.escape
+t<s64>(a\nb\rc\td)
+:|      ^ string.escape
+:|       ^ string.escape
+:|         ^ string.escape
+:|          ^ string.escape
+:|            ^ string.escape
+:|             ^ string.escape
+p<s32>(\(x + 1\) = 5)
+:|     ^ string.escape
+:|      ^ string.escape
+:|            ^ string.escape
+:|             ^ string.escape
+:|                 ^ string
+:|                  ^ punctuation.bracket
+u<s32>(unknown: \x41)
+:|              ^ string
+:|               ^ string
+:|              ^ !string.escape
+:|               ^ !string.escape
+f<s64>(f(x) = (x + 1) * (x - 1))
+:|     ^ string
+:|                            ^ string
+:|                             ^ punctuation.bracket
+h<s256>(<h1>Hello</h1>)
+:|      ^ string
+:|                   ^ string
+:|      ^ !type
+:|                   ^ !type
+:|                    ^ punctuation.bracket
+g<s64>(Vec<HashMap<String, Value>>)
+:|     ^ string
+:|                               ^ string
+x<s32>({[braces]})
+:|     ^ string
+:|              ^ string
+:|     ^ !punctuation.bracket
+:|              ^ !punctuation.bracket

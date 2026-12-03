@@ -1,0 +1,38 @@
+================================================================================
+Single values, escapes and a comment inside a value
+================================================================================
+
+f<s64>(f(x) = (x + 1))
+t<s8>(:|no)
+p<s32>(\(x\) \x41)
+
+--------------------------------------------------------------------------------
+
+(document
+  (pair (key) (type (string_type)) (value (content)))
+  (pair (key) (type (string_type)) (value (content)))
+  (pair (key) (type (string_type)) (value (content (escape) (escape)))))
+
+================================================================================
+The three kinds of array, nested object and comments
+================================================================================
+
+:| typed
+a<i8>[1 2 :| two
+ 3]
+m[<b>(t) {id<u32>(1)}]
+users[{id<u32>(1)} {id<u32>(2)}]
+c{d{e<n>()}}
+
+--------------------------------------------------------------------------------
+
+(document
+  (comment)
+  (typed_array (key) (type (int_type)) (element) (element) (comment) (element))
+  (array (key)
+    (pair (type (bool_type)) (value (content)))
+    (object (pair (key) (type (int_type)) (value (content)))))
+  (array (key)
+    (object (pair (key) (type (int_type)) (value (content))))
+    (object (pair (key) (type (int_type)) (value (content)))))
+  (object (key) (object (key) (pair (key) (type (null_type)) (value)))))

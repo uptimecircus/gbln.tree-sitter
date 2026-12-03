@@ -1,0 +1,97 @@
+:| SYNTAX TEST "source.gbln" "objects and the three kinds of array"
+company{
+:| <- property
+:|     ^ punctuation.bracket
+    address{
+:|  ^ property
+:|        ^ property
+:|         ^ punctuation.bracket
+        city<s32>(NYC)
+:|      ^ property
+:|         ^ property
+:|                ^ string
+:|                  ^ string
+    }
+:|  ^ punctuation.bracket
+}
+:| <- punctuation.bracket
+user{id<u32>(123)name<s32>(Alice)}
+:|   ^ property
+:|    ^ property
+:|           ^ number
+:|             ^ number
+:|               ^ property
+:|                  ^ property
+:|                         ^ string
+:|                             ^ string
+:|                               ^ punctuation.bracket
+tags<s16>[rust python golang]
+:| <- property
+:|   ^ type
+:|     ^ type
+:|       ^ punctuation.bracket
+:|        ^ string
+:|           ^ string
+:|             ^ string
+:|                  ^ string
+:|                          ^ punctuation.bracket
+nums<i32>[1 -2 3]
+:|        ^ number
+:|          ^ number
+:|           ^ number
+temps<f32>[18.5 inf]
+:|         ^ number
+:|            ^ number
+:|              ^ number
+:|                ^ number
+flags<b>[t f true]
+:|       ^ boolean
+:|               ^ punctuation.bracket
+empty<i32>[]
+:|        ^ punctuation.bracket
+:|         ^ punctuation.bracket
+data[
+:| <- property
+:|  ^ punctuation.bracket
+    <i32>(42)
+:|  ^ punctuation.bracket
+:|   ^ type
+:|     ^ type
+:|        ^ number
+:|         ^ number
+    <s64>(hello world)
+:|        ^ string
+:|                  ^ string
+    {id<u32>(1) name<s32>(Alice)}
+:|  ^ punctuation.bracket
+:|   ^ property
+:|    ^ property
+:|              ^ property
+:|                 ^ property
+    <b>(t)  :| mixed
+:|      ^ boolean
+:|          ^ comment
+:|                 ^ comment
+]
+:| <- punctuation.bracket
+users[
+    {id<u32>(1) name<s32>(Alice) age<i8>(25)}
+:|  ^ punctuation.bracket
+:|                               ^ property
+:|                                 ^ property
+:|                                       ^ number
+:|                                        ^ number
+:|                                          ^ punctuation.bracket
+    {id<u32>(2) name<s32>(Bob) age<i8>(30)}
+:|                        ^ string
+:|                          ^ string
+]
+numbers<i32>[
+    1
+:|  ^ number
+    2  :| two
+:|  ^ number
+:|     ^ comment
+:|          ^ comment
+]
+:| <- punctuation.bracket

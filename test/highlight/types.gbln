@@ -1,0 +1,104 @@
+:| SYNTAX TEST "source.gbln" "every type suffix"
+abc<i8>(1)
+:| <- property
+:| ^ punctuation.bracket
+:|  ^ type
+:|   ^ type
+:|    ^ punctuation.bracket
+:|     ^ punctuation.bracket
+:|      ^ number
+:|       ^ punctuation.bracket
+ab<i16>(-32768)
+:| ^ type
+:|   ^ type
+:|      ^ number
+:|           ^ number
+ab<i32>(1)
+:| ^ type
+:|   ^ type
+:|      ^ number
+ab<i64>(1)
+:| ^ type
+:|   ^ type
+:|      ^ number
+ab<u8>(255)
+:| ^ type
+:|  ^ type
+:|     ^ number
+:|       ^ number
+ab<u16>(1)
+:| ^ type
+:|   ^ type
+:|      ^ number
+ab<u32>(1)
+:| ^ type
+:|   ^ type
+:|      ^ number
+ab<u64>(1)
+:| ^ type
+:|   ^ type
+:|      ^ number
+ab<f32>(19.99)
+:| ^ type
+:|   ^ type
+:|      ^ number
+:|          ^ number
+ab<f64>(1.23e-10)
+:| ^ type
+:|   ^ type
+:|      ^ number
+:|             ^ number
+ab<f32>(-inf)
+:|      ^ number
+:|         ^ number
+ab<f64>(NaN)
+:|      ^ number
+:|        ^ number
+ab<s2>(DE)
+:| ^ type
+:|  ^ type
+:|     ^ string
+:|      ^ string
+ab<s4>(北京)
+:| ^ type
+:|  ^ type
+ab<s8>(x)
+:| ^ type
+:|  ^ type
+ab<s16>(x)
+:| ^ type
+:|   ^ type
+ab<s32>(Alice Johnson)
+:| ^ type
+:|   ^ type
+:|      ^ string
+:|                  ^ string
+ab<s64>(x)
+:| ^ type
+:|   ^ type
+ab<s128>(x)
+:| ^ type
+:|    ^ type
+ab<s256>(x)
+:| ^ type
+:|    ^ type
+ab<s512>(x)
+:| ^ type
+:|    ^ type
+ab<s1024>(x)
+:| ^ type
+:|     ^ type
+:|        ^ string
+ab<b>(t)
+:| ^ type
+:|    ^ boolean
+ab<b>(FALSE)
+:|    ^ boolean
+:|        ^ boolean
+ab<n>()
+:| ^ type
+:|   ^ punctuation.bracket
+:|    ^ punctuation.bracket
+ab<n>(null)
+:|    ^ constant.builtin
+:|       ^ constant.builtin

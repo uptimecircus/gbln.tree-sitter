@@ -1,0 +1,19 @@
+{
+  "grammars": [
+    {
+      "name": "gbln",
+      "camelcase": "Gbln",
+      "scope": "source.gbln",
+      "path": ".",
+      "file-types": ["gbln"],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "description": "GBLN (Goblin Bounded Lean Notation) grammar for tree-sitter",
+    "links": { "repository": "https://gitlab.com/gbln.org/plugins/tree-sitter-gbln" }
+  },
+  "bindings": { "c": true, "node": false, "python": false, "rust": false, "go": false, "swift": false }
+}
